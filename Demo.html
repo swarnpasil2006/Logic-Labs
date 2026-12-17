@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Management System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #17365d;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        nav {
+            background-color: #294e7a;
+            text-align: center;
+            padding: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 10px;
+            display: inline-block;
+        }
+
+        nav a:hover {
+            color: yellow;
+        }
+
+        section {
+            background-color: white;
+            margin: 20px;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: #17365d;
+        }
+
+        .dashboard {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .card {
+            background-color: #e3efff;
+            padding: 20px;
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #17365d;
+            color: white;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #17365d;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #294e7a;
+        }
+
+        .available {
+            color: green;
+        }
+
+        .occupied {
+            color: red;
+        }
+
+        footer {
+            background-color: #17365d;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Hotel Header -->
+    <header>
+        <h1>Grand Stay Hotel</h1>
+        <p>Hotel Management System</p>
+    </header>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#rooms">Rooms</a>
+        <a href="#booking">Booking</a>
+        <a href="#customers">Customers</a>
+        <a href="#billing">Billing</a>
+        <a href="#staff">Staff</a>
+        <a href="#feedback">Feedback</a>
+    </nav>
+
+    <!-- Dashboard -->
+    <section id="dashboard">
+        <h2>Hotel Dashboard</h2>
+
+        <div class="dashboard">
+            <div class="card">
+                <h3>Total Rooms</h3>
+                <h1>5</h1>
+            </div>
+
+            <div class="card">
+                <h3>Available Rooms</h3>
+                <h1>3</h1>
+            </div>
+
+            <div class="card">
+                <h3>Occupied Rooms</h3>
+                <h1>2</h1>
+            </div>
+
+            <div class="card">
+                <h3>Total Revenue</h3>
+                <h1>₹4,000</h1>
+            </div>
+        </div>
+    </section>
+
+    <!-- Room Management -->
+    <section id="rooms">
+        <h2>Room Management</h2>
+
+        <table>
+            <tr>
+                <th>Room No</th>
+                <th>Room Type</th>
+                <th>Price / Night</th>
+                <th>Status</th>
+            </tr>
+
+            <tr>
+                <td>101</td>
+                <td>Single</td>
+                <td>₹1000</td>
+                <td class="occupied">Occupied</td>
+            </tr>
+
+            <tr>
+                <td>102</td>
+                <td>Double</td>
+                <td>₹1500</td>
+                <td class="available">Available</td>
+            </tr>
+
+            <tr>
+                <td>103</td>
+                <td>Deluxe</td>
+                <td>₹2500</td>
+                <td class="available">Available</td>
+            </tr>
+
+            <tr>
+                <td>104</td>
+                <td>Suite</td>
+                <td>₹3500</td>
+                <td class="available">Available</td>
+            </tr>
+
+            <tr>
+                <td>105</td>
+                <td>Family</td>
+                <td>₹3000</td>
+                <td class="occupied">Occupied</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- Room Booking -->
+    <section id="booking">
+        <h2>Room Booking</h2>
+
+        <form>
+            <label>Customer Name</label>
+            <input type="text" placeholder="Enter your name" required>
+
+            <label>Phone Number</label>
+            <input type="tel" placeholder="Enter phone number"
+                   pattern="[0-9]{10}" required>
+
+            <label>Email</label>
+            <input type="email" placeholder="Enter email" required>
+
+            <label>Select Room</label>
+            <select required>
+                <option value="">Select a room</option>
+                <option>102 - Double Room</option>
+                <option>103 - Deluxe Room</option>
+                <option>104 - Suite Room</option>
+            </select>
+
+            <label>Check-in Date</label>
+            <input type="date" required>
+
+            <label>Check-out Date</label>
+            <input type="date" required>
+
+            <button type="submit">Book Room</button>
+            <button type="reset">Clear</button>
+        </form>
+    </section>
+
+    <!-- Customer Management -->
+    <section id="customers">
+        <h2>Customer Management</h2>
+
+        <table>
+            <tr>
+                <th>Customer ID</th>
+                <th>Name</th>
+                <th>Room No</th>
+                <th>Status</th>
+            </tr>
+
+            <tr>
+                <td>C001</td>
+                <td>Arun</td>
+                <td>101</td>
+                <td>Checked In</td>
+            </tr>
+
+            <tr>
+                <td>C002</td>
+                <td>Rahul</td>
+                <td>105</td>
+                <td>Checked In</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- Billing Management -->
+    <section id="billing">
+        <h2>Billing and Payment</h2>
+
+        <table>
+            <tr>
+                <th>Bill ID</th>
+                <th>Customer</th>
+                <th>Amount</th>
+                <th>Payment Status</th>
+            </tr>
+
+            <tr>
+                <td>B001</td>
+                <td>Arun</td>
+                <td>₹1000</td>
+                <td class="available">Paid</td>
+            </tr>
+
+            <tr>
+                <td>B002</td>
+                <td>Rahul</td>
+                <td>₹3000</td>
+                <td class="available">Paid</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- Staff Management -->
+    <section id="staff">
+        <h2>Staff Management</h2>
+
+        <table>
+            <tr>
+                <th>Staff ID</th>
+                <th>Name</th>
+                <th>Designation</th>
+                <th>Task</th>
+            </tr>
+
+            <tr>
+                <td>S001</td>
+                <td>Kumar</td>
+                <td>Manager</td>
+                <td>Hotel Operations</td>
+            </tr>
+
+            <tr>
+                <td>S002</td>
+                <td>Priya</td>
+                <td>Receptionist</td>
+                <td>Room Booking</td>
+            </tr>
+
+            <tr>
+                <td>S003</td>
+                <td>Ravi</td>
+                <td>Housekeeping</td>
+                <td>Room Cleaning</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- Customer Feedback -->
+    <section id="feedback">
+        <h2>Customer Feedback</h2>
+
+        <form>
+            <label>Customer Name</label>
+            <input type="text" required>
+
+            <label>Rating</label>
+            <select>
+                <option>5 - Excellent</option>
+                <option>4 - Good</option>
+                <option>3 - Average</option>
+                <option>2 - Poor</option>
+                <option>1 - Very Poor</option>
+            </select>
+
+            <label>Feedback</label>
+            <textarea rows="4" placeholder="Enter your feedback"
+                      required></textarea>
+
+            <button type="submit">Submit Feedback</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Grand Stay Hotel | Hotel Management System</p>
+        <p>All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>
